@@ -17,6 +17,9 @@ def main():
     assert 1 <= len(text) <= 140, f"line must be 1-140 chars, got {len(text)}"
     assert "\n" not in text, "entry must be one line"
     assert text.endswith("."), "entry must end with a period"
+    # One sentence only: no terminator before the final period.
+    assert not any(c in text[:-1] for c in ".!?"), "entry must be one sentence"
+    assert text == " ".join(text.split()), "entry must use single spaces"
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
 
